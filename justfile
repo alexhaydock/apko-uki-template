@@ -5,7 +5,6 @@ go:
     just initramfs
     just uki
     just efivars
-    just qemu
 
 snpguest:
     /usr/bin/env bash scripts/snpguest.sh
@@ -36,3 +35,6 @@ efivars:
 
 qemu:
     /usr/bin/env bash scripts/qemu.sh
+
+snp:
+    /usr/bin/env bash scripts/qemu-snp.sh

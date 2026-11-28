@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Calculate output filename based truncated hash of the lockfile
-OUTPUT="alpine_$(sha256sum apko.lock | cut -c1-7)"
-
 # Create build and rebuild tempdirs
 build_tmp="$(mktemp -d)"
 
@@ -30,4 +27,4 @@ cp -f ${build_tmp}/boot/vmlinuz-virt output/vmlinuz-virt
 # Compress initramfs with_initramfs.zstd
 # (Without doing this we seemingly can't boot the UKI in QEMU using
 # the -kernel argument)
-zstd -f -19 "${build_tmp}/initramfs" -o "output/${OUTPUT}_initramfs.zst"
+zstd -f -19 "${build_tmp}/initramfs" -o "output/apko_initramfs.zst"

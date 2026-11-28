@@ -6,7 +6,7 @@ Has a sample workload (see image) and just enough scaffolding to actually work, 
 
 ![QEMU window showing the Nyancat binary running](image.png)
 
-## Usage
+## Dependencies
 This project is mostly for my own testing so is built to assume a Fedora host with `podman` and `qemu` installed.
 
 Other distributions will work with only minor tweaks needed to ensure the right paths are used in the `justfile` for the various `qemu`-related paths.
@@ -18,6 +18,11 @@ just go
 ```
 
 ### Run individual steps
+Build `snpguest` binary into the `/config` directory:
+```sh
+just snpguest
+```
+
 Build config overlay package using the contents of `/config`:
 ```sh
 just config
@@ -41,4 +46,9 @@ just efivars
 Test in QEMU (UEFI boot using UKI):
 ```sh
 just qemu
+```
+
+Test in QEMU with SEV-SNP enabled:
+```sh
+just snp
 ```
