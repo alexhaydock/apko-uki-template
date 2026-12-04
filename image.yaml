@@ -1,8 +1,8 @@
 ---
 contents:
   repositories:
-    - http://dl-cdn.alpinelinux.org/alpine/v3.24/main
-    - http://dl-cdn.alpinelinux.org/alpine/v3.24/community
+    - http://dl-cdn.alpinelinux.org/alpine/edge/main
+    - http://dl-cdn.alpinelinux.org/alpine/edge/community
   keyring:
     - ./config/melange.rsa.pub  # import keyring for config overlay package
   build_repositories:

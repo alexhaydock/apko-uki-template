@@ -8,6 +8,7 @@ command -v qemu-system-x86_64 >/dev/null || exit 10
 OVMF_VARS_TMP="$(mktemp)"
 trap 'rm -f "${OVMF_VARS_TMP}"' EXIT
 cp -fv "OVMF_VARS_CUSTOM.json" "${OVMF_VARS_TMP}"
+sudo chown root:root "${OVMF_VARS_TMP}"
 
 # Based on example on:
 #   https://ubuntu.com/server/docs/how-to/virtualisation/sev-snp/
@@ -34,4 +35,5 @@ sudo qemu-system-x86_64 \
     -object sev-snp-guest,id=sev0,cbitpos=51,reduced-phys-bits=5,kernel-hashes=on \
     -display none \
     -serial mon:stdio \
+    -device uefi-vars-x64,jsonfile="${OVMF_VARS_TMP}" \
     -kernel output/apko_uki.efi -append "rdinit=/sbin/init console=ttyS0"
